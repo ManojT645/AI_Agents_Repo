@@ -1,40 +1,76 @@
-# FastAPI Demo
+# PR Review AI Agent - API
 
-A simple FastAPI application with health and hello endpoints.
+FastAPI application for AI-powered PR review with PostgreSQL database integration.
 
-## Setup
+## 🚀 Quick Setup
 
-1. Install dependencies:
+### Prerequisites
+- Python 3.9+
+- PostgreSQL 14+
+
+### Installation
 ```bash
-pip install -r requirements.txt
+# Install dependencies
+pip3 install -r requirements.txt
+
+# Setup database
+createdb pr_review_db
+python3 init_db.py
+
+# Run the application
+python3 -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## Running the Application
+## 📚 API Documentation
 
-### Option 1: Using uvicorn directly
+- **Interactive Docs**: http://localhost:8000/docs
+- **Alternative Docs**: http://localhost:8000/redoc
+
+## 🔗 Key Endpoints
+
+### Health & Status
+- `GET /health` - Health check
+- `GET /ai-config-test` - AI configuration status
+
+### GitHub Integration
+- `POST /webhooks/github` - GitHub webhook endpoint
+- `GET /github-auth-test` - Test GitHub authentication
+
+### AI Review
+- `POST /trigger-ai-review/{pr_id}` - Manually trigger AI review
+- `GET /check-reviews/{pr_id}` - Check existing reviews
+
+### Database
+- `GET /prs` - List all pull requests
+- `GET /prs/{pr_id}` - Get specific PR details
+- `GET /prs/{pr_id}/files` - Get files for a PR
+
+## 🔧 Configuration
+
+Copy `config.env.template` to `config.env` and fill in:
+- `OPENAI_API_KEY` - OpenAI API key
+- `GITHUB_TOKEN` - GitHub personal access token
+- `GITHUB_WEBHOOK_SECRET` - Webhook verification secret
+- `DATABASE_URL` - PostgreSQL connection string
+
+## 🧪 Testing
+
+Test the AI agent with:
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+# Test AI review
+curl -X POST http://localhost:8000/trigger-ai-review/7
+
+# Test GitHub auth
+curl "http://localhost:8000/github-auth-test?token=YOUR_TOKEN&owner=YOUR_USERNAME&repo=YOUR_REPO&pr=14"
 ```
 
-### Option 2: Using Python
-```bash
-python main.py
-```
+## 📁 Project Structure
 
-## Available Endpoints
+- **`main.py`** - FastAPI application and endpoints
+- **`ai_agent/`** - AI code review logic
+- **`webhooks.py`** - GitHub webhook processing
+- **`database.py`** - Database models and connection
+- **`models.py`** - Data models
+- **`requirements.txt`** - Python dependencies
 
-- `GET /` - Root endpoint with welcome message
-- `GET /health` - Health check endpoint
-- `GET /hello` - Hello world endpoint
-
-## API Documentation
-
-Once the server is running, you can access:
-- Interactive API docs: http://localhost:8000/docs
-- Alternative API docs: http://localhost:8000/redoc
-
-## Testing
-
-Open your browser and navigate to:
-- http://localhost:8000/health
-- http://localhost:8000/hello
+For detailed AI agent documentation, see [ai_agent/README.md](ai_agent/README.md).
